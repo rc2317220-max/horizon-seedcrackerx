@@ -1,6 +1,6 @@
 [mod]
 id = "seedcrackerx"
-version = "0.2.3"
+version = "0.2.3-local.1"
 priority = 90
 
 # The Nightly this was written against: the Horizon the instance plays. It reads the game's world and the seed the server
@@ -141,13 +141,6 @@ name = "scx_structure_save"
 source = "src/config/structure_save.rs"
 
 [[module]]
-id = "mod_scx_database"
-file = "crates/horizon-client/src/game.rs"
-name = "scx_database"
-source = "src/config/database.rs"
-
-# The part that touches the game.
-[[module]]
 id = "mod_scx_game"
 file = "crates/horizon-client/src/game.rs"
 name = "scx_game"
@@ -160,26 +153,6 @@ target = "horizon_client::game::native_hooks::Game<'_>::native_tick"
 helper = "hooks/tick.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-]
-
-[[injection]]
-id = "command"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_command"
-helper = "hooks/command.rs"
-bindings = [
-  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
-  { name = "command", ty = "&str", value = "command" },
-  { name = "ran", ty = "&mut bool", value = "ran" },
-]
-
-[[injection]]
-id = "commands"
-kind = "HEAD"
-target = "horizon_client::game::native_hooks::Game<'_>::native_commands"
-helper = "hooks/commands.rs"
-bindings = [
-  { name = "commands", ty = "&mut Vec<&'static str>", value = "commands" },
 ]
 
 [[injection]]
@@ -213,11 +186,3 @@ bindings = [
   { name = "button", ty = "usize", value = "button" },
 ]
 
-[[injection]]
-id = "gizmos"
-kind = "HEAD"
-target = "horizon_client::game::debug_renderers::Game<'_>::debug_renderer_gizmos"
-helper = "hooks/gizmos.rs"
-bindings = [
-  { name = "gizmos", ty = "&mut horizon_client::gizmos::Gizmos", value = "g" },
-]
